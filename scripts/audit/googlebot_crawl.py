@@ -97,7 +97,7 @@ def main(argv):
         if "noindex" in robots_meta or "noindex" in h.get("x-robots-tag", ""):
             errors.append(f"{where}: staat in de sitemap maar heeft noindex")
         hreflang = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', text))
-        if "x-default" not in hreflang:
+        if hreflang and "x-default" not in hreflang:
             errors.append(f"{where}: hreflang x-default ontbreekt")
         if len(body) > 2_000_000:
             errors.append(f"{where}: HTML is {len(body)} bytes (Googlebot leest de eerste 2 MB)")

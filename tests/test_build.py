@@ -128,6 +128,52 @@ class SeoRegels(unittest.TestCase):
             self.assertIn("horeca.webp 800w", srcset)
 
 
+class Vindbaarheid(unittest.TestCase):
+    def test_lees_ook_is_eerlijk_verdeeld(self):
+        posts = bc.load_posts()
+        count = {p["slug"]: 0 for p in posts}
+        for p in posts:
+            chosen = [r["slug"] for r in bc.related_posts(p, posts)]
+            self.assertEqual(len(chosen), min(bc.RELATED, len(posts) - 1))
+            self.assertNotIn(p["slug"], chosen)
+            for slug in chosen:
+                count[slug] += 1
+        self.assertLessEqual(max(count.values()) - min(count.values()), 2, count)
+
+    def test_product_alleen_als_je_het_echt_kunt_kopen(self):
+        sol = next(s for s in bc.load_solutions() if bc.price_number(s["prijs"]) and not s["binnenkort"])
+        without = bc.schema_product({**sol, "stripe_link": ""}, "nl", "https://x/")
+        with_link = bc.schema_product({**sol, "stripe_link": "https://buy.stripe.com/x"}, "nl", "https://x/")
+        self.assertEqual((without["@type"], with_link["@type"]), ("Service", "Product"))
+        self.assertEqual(without["offers"]["price"], with_link["offers"]["price"])
+
+    def test_lastmod_verandert_alleen_bij_andere_inhoud(self):
+        page = '<title>T</title><main id="main"><p>Tekst</p></main>'
+        same = page.replace("<title>", '<link href="/a.css?v=2"><title>')
+        self.assertEqual(bc.content_fingerprint(page), bc.content_fingerprint(same))
+        self.assertNotEqual(bc.content_fingerprint(page), bc.content_fingerprint(page.replace("Tekst", "Anders")))
+
+    def test_sitemap_datums_komen_uit_het_register(self):
+        register = json.loads(bc.LASTMOD_FILE.read_text(encoding="utf-8"))
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        found = dict(re.findall(r"<loc>https://www\.drivennagency\.nl([^<]*)</loc><lastmod>([^<]*)</lastmod>", sitemap))
+        self.assertEqual(found, {u: v["date"] for u, v in register.items()})
+
+    def test_bijgewerkt_per_taal(self):
+        self.assertEqual(bc._updated("2026-12-28", "2026-07-31"), "2026-12-28")
+        self.assertEqual(bc._updated("", "2026-07-31"), "2026-07-31")
+        self.assertEqual(bc._updated("2020-01-01", "2026-07-31"), "2026-07-31")
+
+    def test_geen_video_in_de_html(self):
+        for rel in ("index.html", "eng/index.html", "de/index.html"):
+            self.assertNotIn("<video", (ROOT / rel).read_text(encoding="utf-8"), rel)
+
+    def test_geen_lange_streepjes_in_nederlandse_blogs(self):
+        for p in bc.load_posts():
+            for part in ("title", "summary", "body"):
+                self.assertNotIn("\u2014", p["lang"]["nl"][part], p["slug"])
+
+
 class Idempotent(unittest.TestCase):
     def test_build_is_up_to_date(self):
         """De pagina's in de repo moeten overeenkomen met wat het script nu zou maken."""

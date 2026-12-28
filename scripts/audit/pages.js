@@ -25,9 +25,17 @@ const BASE = (process.argv[2] || 'http://localhost:8123').replace(/\/$/, '');
       await page.waitForTimeout(200);
       const data = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - window.innerWidth,
+        // tekst die (bijna) tegen de schermrand staat: slecht leesbaar op een telefoon
+        edge: [...document.querySelectorAll('main p, main h1, main h2, main h3, main li')].filter(e => {
+          if (!e.textContent.trim() || e.closest('.marquee') || !e.offsetParent) return false;
+          const range = document.createRange(); range.selectNodeContents(e);
+          const r = range.getBoundingClientRect();
+          return r.width > 0 && r.left >= 0 && r.left < 8;
+        }).map(e => e.tagName + ' "' + e.textContent.trim().slice(0, 40) + '"').slice(0, 2),
         broken: [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').map(i => i.getAttribute('src')),
       }));
       if (data.overflow > 1) issues.push(`horizontaal scrollen (+${data.overflow}px)`);
+      data.edge.forEach(t => issues.push('tekst tegen de schermrand: ' + t));
       data.broken.forEach(src => issues.push('afbeelding laadt niet: ' + src));
       issues.forEach(i => problems.push(`${vp.name} ${rel}: ${i}`));
       await page.close();

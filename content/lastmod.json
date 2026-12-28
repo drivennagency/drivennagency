@@ -1,0 +1,282 @@
+{
+ "/": {
+  "date": "2026-12-28",
+  "hash": "d591afa4eb7d8f4b"
+ },
+ "/ai-oplossingen.html": {
+  "date": "2026-12-28",
+  "hash": "b5c9652f0f260781"
+ },
+ "/ai-oplossingen/afspraken-inplannen.html": {
+  "date": "2026-11-19",
+  "hash": "99acd5a2fadb47dd"
+ },
+ "/ai-oplossingen/offertes-planningen-facturen.html": {
+  "date": "2026-11-19",
+  "hash": "7758d0b221620591"
+ },
+ "/ai-oplossingen/teksten-uitlezen-samenvatten.html": {
+  "date": "2026-11-19",
+  "hash": "f41d427f3c9f9253"
+ },
+ "/ai-oplossingen/whatsapp-automatisch-beantwoorden.html": {
+  "date": "2026-11-19",
+  "hash": "7af1b36059d5a5de"
+ },
+ "/blog.html": {
+  "date": "2026-12-28",
+  "hash": "188b03288c98c17b"
+ },
+ "/blog/5-redenen-trage-website.html": {
+  "date": "2026-12-28",
+  "hash": "e79e3931d5cd19de"
+ },
+ "/blog/debiteurenbeheer-automatiseren.html": {
+  "date": "2026-12-28",
+  "hash": "a1d0d6a7f2c05838"
+ },
+ "/blog/google-analytics.html": {
+  "date": "2026-12-28",
+  "hash": "f6dab2669d5517b1"
+ },
+ "/blog/mkb-westland-online-groeien.html": {
+  "date": "2026-12-28",
+  "hash": "374ae3af1fa09c96"
+ },
+ "/blog/seo-basis-mkb.html": {
+  "date": "2026-12-28",
+  "hash": "5935d5f04733306c"
+ },
+ "/blog/website-voor-coaches.html": {
+  "date": "2026-12-28",
+  "hash": "8899fab5aa8e6b00"
+ },
+ "/blog/website-voor-horeca.html": {
+  "date": "2026-12-28",
+  "hash": "e319d09ab00dbd17"
+ },
+ "/blog/website-voor-schilders.html": {
+  "date": "2026-12-28",
+  "hash": "b89c1d65b6b6426f"
+ },
+ "/cases.html": {
+  "date": "2026-11-19",
+  "hash": "cdbbe708a3c135e7"
+ },
+ "/concept.html": {
+  "date": "2026-11-19",
+  "hash": "ed415514ff63d7e6"
+ },
+ "/contact.html": {
+  "date": "2026-11-19",
+  "hash": "e8eff2b511944711"
+ },
+ "/de/": {
+  "date": "2026-12-28",
+  "hash": "f386195d0f009578"
+ },
+ "/de/ai-oplossingen.html": {
+  "date": "2026-11-19",
+  "hash": "41ce0bfca3aaee57"
+ },
+ "/de/ai-oplossingen/afspraken-inplannen.html": {
+  "date": "2026-11-19",
+  "hash": "64f19c117fc085c8"
+ },
+ "/de/ai-oplossingen/offertes-planningen-facturen.html": {
+  "date": "2026-11-19",
+  "hash": "0925afe0376f5253"
+ },
+ "/de/ai-oplossingen/teksten-uitlezen-samenvatten.html": {
+  "date": "2026-11-19",
+  "hash": "a254395b7212d89c"
+ },
+ "/de/ai-oplossingen/whatsapp-automatisch-beantwoorden.html": {
+  "date": "2026-11-19",
+  "hash": "dbaab8466c573a82"
+ },
+ "/de/blog.html": {
+  "date": "2026-12-28",
+  "hash": "c39ec296bc96d9b0"
+ },
+ "/de/blog/5-redenen-trage-website.html": {
+  "date": "2026-12-28",
+  "hash": "36b228bc394b4c0e"
+ },
+ "/de/blog/debiteurenbeheer-automatiseren.html": {
+  "date": "2026-12-28",
+  "hash": "e86e42675ba4b5e9"
+ },
+ "/de/blog/google-analytics.html": {
+  "date": "2026-12-28",
+  "hash": "0ceeea9750f6c33b"
+ },
+ "/de/blog/mkb-westland-online-groeien.html": {
+  "date": "2026-12-28",
+  "hash": "93217df0d52cb317"
+ },
+ "/de/blog/seo-basis-mkb.html": {
+  "date": "2026-12-28",
+  "hash": "7bb88eeb6674f83c"
+ },
+ "/de/blog/website-voor-coaches.html": {
+  "date": "2026-12-28",
+  "hash": "38ceb4b70653e4f8"
+ },
+ "/de/blog/website-voor-horeca.html": {
+  "date": "2026-12-28",
+  "hash": "5608f19ad3b35233"
+ },
+ "/de/blog/website-voor-schilders.html": {
+  "date": "2026-12-28",
+  "hash": "5b7b9cb6ab11be69"
+ },
+ "/de/cases.html": {
+  "date": "2026-11-19",
+  "hash": "dbc5ca6ee63656c3"
+ },
+ "/de/concept.html": {
+  "date": "2026-11-19",
+  "hash": "b3de236558f21e5b"
+ },
+ "/de/contact.html": {
+  "date": "2026-11-19",
+  "hash": "7bcfae45dbf3382f"
+ },
+ "/de/hosting.html": {
+  "date": "2026-11-19",
+  "hash": "3bee2672fd1882be"
+ },
+ "/de/nieuwe-website.html": {
+  "date": "2026-11-19",
+  "hash": "8a9d63aff7ed9613"
+ },
+ "/de/over-ons.html": {
+  "date": "2026-11-19",
+  "hash": "0c602dbddeaa6a7c"
+ },
+ "/de/redesign.html": {
+  "date": "2026-11-19",
+  "hash": "6d4697c6fd7a45e1"
+ },
+ "/de/websites.html": {
+  "date": "2026-11-19",
+  "hash": "e90cfef9e69ff075"
+ },
+ "/eng/": {
+  "date": "2026-12-28",
+  "hash": "adee491610d034a7"
+ },
+ "/eng/ai-oplossingen.html": {
+  "date": "2026-11-19",
+  "hash": "f79559dbaf240ac0"
+ },
+ "/eng/ai-oplossingen/afspraken-inplannen.html": {
+  "date": "2026-11-19",
+  "hash": "3503b0414669c720"
+ },
+ "/eng/ai-oplossingen/offertes-planningen-facturen.html": {
+  "date": "2026-11-19",
+  "hash": "04e45acedd3c2d3e"
+ },
+ "/eng/ai-oplossingen/teksten-uitlezen-samenvatten.html": {
+  "date": "2026-11-19",
+  "hash": "374fb9149cacfd9e"
+ },
+ "/eng/ai-oplossingen/whatsapp-automatisch-beantwoorden.html": {
+  "date": "2026-11-19",
+  "hash": "6fd7e9a2d454245b"
+ },
+ "/eng/blog.html": {
+  "date": "2026-12-28",
+  "hash": "4408f3778498d9df"
+ },
+ "/eng/blog/5-redenen-trage-website.html": {
+  "date": "2026-12-28",
+  "hash": "4238ffb31f5fb8bf"
+ },
+ "/eng/blog/debiteurenbeheer-automatiseren.html": {
+  "date": "2026-12-28",
+  "hash": "5dde8cc42c6cb0f5"
+ },
+ "/eng/blog/google-analytics.html": {
+  "date": "2026-12-28",
+  "hash": "50ad7da31a51ef31"
+ },
+ "/eng/blog/mkb-westland-online-groeien.html": {
+  "date": "2026-12-28",
+  "hash": "1952c9a644c00f48"
+ },
+ "/eng/blog/seo-basis-mkb.html": {
+  "date": "2026-12-28",
+  "hash": "b3ebb962a3c64a18"
+ },
+ "/eng/blog/website-voor-coaches.html": {
+  "date": "2026-12-28",
+  "hash": "20d1d69fa9a2c1da"
+ },
+ "/eng/blog/website-voor-horeca.html": {
+  "date": "2026-12-28",
+  "hash": "b7a32b063fe209d0"
+ },
+ "/eng/blog/website-voor-schilders.html": {
+  "date": "2026-12-28",
+  "hash": "64b10ee616597b40"
+ },
+ "/eng/cases.html": {
+  "date": "2026-11-19",
+  "hash": "ea3e5937fcdd3d08"
+ },
+ "/eng/concept.html": {
+  "date": "2026-11-19",
+  "hash": "8d507191f61666b6"
+ },
+ "/eng/contact.html": {
+  "date": "2026-11-19",
+  "hash": "826994548d3149e9"
+ },
+ "/eng/hosting.html": {
+  "date": "2026-11-19",
+  "hash": "35236ccb22929989"
+ },
+ "/eng/nieuwe-website.html": {
+  "date": "2026-11-19",
+  "hash": "dc75f33ae87ad6f7"
+ },
+ "/eng/over-ons.html": {
+  "date": "2026-11-19",
+  "hash": "b30795dd9f33eb16"
+ },
+ "/eng/redesign.html": {
+  "date": "2026-11-19",
+  "hash": "5f2a585e34db1038"
+ },
+ "/eng/websites.html": {
+  "date": "2026-11-19",
+  "hash": "b33df7ac3246debd"
+ },
+ "/hosting.html": {
+  "date": "2026-11-19",
+  "hash": "bdb104b3db74e765"
+ },
+ "/nieuwe-website.html": {
+  "date": "2026-12-28",
+  "hash": "7f86bf92de399805"
+ },
+ "/over-ons.html": {
+  "date": "2026-12-28",
+  "hash": "988f137c827e91a2"
+ },
+ "/redesign.html": {
+  "date": "2026-11-19",
+  "hash": "4c4fec5a979647af"
+ },
+ "/website-laten-maken-westland.html": {
+  "date": "2026-12-28",
+  "hash": "9ffa176d22f211b7"
+ },
+ "/websites.html": {
+  "date": "2026-11-19",
+  "hash": "bb62ede78b18218f"
+ }
+}

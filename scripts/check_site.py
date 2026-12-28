@@ -223,10 +223,17 @@ def main():
         own = url_for(rel)
         if canon != [own]:
             err(f"canonical {canon} verwacht [{own}]")
-        if alts.get(expected_lang) != own:
-            err(f"hreflang {expected_lang} verwijst niet naar de pagina zelf")
-        if "x-default" not in alts:
-            err("hreflang x-default ontbreekt")
+        # hreflang is alleen nodig (en dan verplicht) als de pagina ook in een andere taal bestaat
+        name = Path(*rel.parts[1:]) if folder else rel
+        siblings = [d for d in LANG_OF if d != folder and (Path(d) / name) in pages]
+        if siblings or alts:
+            if alts.get(expected_lang) != own:
+                err(f"hreflang {expected_lang} verwijst niet naar de pagina zelf")
+            if "x-default" not in alts:
+                err("hreflang x-default ontbreekt")
+            for d in siblings:
+                if LANG_OF[d] not in alts:
+                    err(f"hreflang {LANG_OF[d]} ontbreekt, terwijl die vertaling bestaat")
         for code, href in alts.items():
             trel = by_url.get(href)
             if trel is None:

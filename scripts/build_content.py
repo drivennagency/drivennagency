@@ -28,6 +28,7 @@ Gebruik:
     python3 scripts/build_content.py --check   # alleen controleren of alles up-to-date is
 """
 import calendar
+import datetime
 import hashlib
 import html
 import json
@@ -72,9 +73,9 @@ ORG = {
 PRELOAD_FONTS = ["/assets/fonts/poppins-latin-700-normal.woff2",
                  "/assets/fonts/open-sans-latin-400-normal.woff2"]
 # Pagina's die een dienst beschrijven krijgen Service-structured data.
-SERVICE_PAGES = {"nieuwe-website.html", "redesign.html", "hosting.html"}
+SERVICE_PAGES = {"nieuwe-website.html", "website-laten-maken-westland.html", "redesign.html", "hosting.html"}
 # Vaste volgorde van de statische pagina's in de sitemap (rest volgt alfabetisch).
-SITEMAP_ORDER = ["index.html", "websites.html", "nieuwe-website.html", "redesign.html", "hosting.html",
+SITEMAP_ORDER = ["index.html", "websites.html", "nieuwe-website.html", "website-laten-maken-westland.html", "redesign.html", "hosting.html",
                  "ai-oplossingen.html", "concept.html", "cases.html", "blog.html", "over-ons.html",
                  "contact.html"]
 TITLE_MAX = 65   # langere <title>'s kapt Google af; dan laten we het merk-achtervoegsel weg
@@ -98,7 +99,7 @@ UI = {
         "blog_cta_h": "Hulp nodig met jouw website of automatisering?",
         "blog_cta_p": "Vraag een gratis websiteconcept aan of laat ons meedenken over de juiste AI-oplossing.",
         "blog_cta_b1": "Gratis websiteconcept", "blog_cta_b2": "AI-oplossingen",
-        "blog_related": "Lees ook", "crumb_blog": "Blog", "by": "Door", "updated": "Bijgewerkt",
+        "blog_related": "Lees ook", "ai_related": "Bekijk ook deze oplossingen", "crumb_blog": "Blog", "by": "Door", "updated": "Bijgewerkt",
         "home": "Home", "crumb_ai": "AI-oplossingen",
         "ai_what": "Wat het je oplevert", "ai_faq": "Veelgestelde vragen",
         "ai_workswith": "Werkt met", "ai_foryou": "Is dit iets voor jou?",
@@ -122,7 +123,7 @@ UI = {
         "blog_cta_h": "Need help with your website or automation?",
         "blog_cta_p": "Request a free website concept or let us help you find the right AI solution.",
         "blog_cta_b1": "Free concept", "blog_cta_b2": "AI solutions",
-        "blog_related": "Keep reading", "crumb_blog": "Blog", "by": "By", "updated": "Updated",
+        "blog_related": "Keep reading", "ai_related": "See these solutions too", "crumb_blog": "Blog", "by": "By", "updated": "Updated",
         "home": "Home", "crumb_ai": "AI solutions",
         "ai_what": "What it saves you", "ai_faq": "Frequently asked questions",
         "ai_workswith": "Works with", "ai_foryou": "Is this for you?",
@@ -146,7 +147,7 @@ UI = {
         "blog_cta_h": "Hilfe bei deiner Website oder Automatisierung?",
         "blog_cta_p": "Fordere ein kostenloses Website-Konzept an oder lass uns die passende KI-Lösung finden.",
         "blog_cta_b1": "Kostenloses Konzept", "blog_cta_b2": "KI-Lösungen",
-        "blog_related": "Weiterlesen", "crumb_blog": "Blog", "by": "Von", "updated": "Aktualisiert",
+        "blog_related": "Weiterlesen", "ai_related": "Sieh dir auch diese Lösungen an", "crumb_blog": "Blog", "by": "Von", "updated": "Aktualisiert",
         "home": "Home", "crumb_ai": "KI-Lösungen",
         "ai_what": "Was es dir bringt", "ai_faq": "Häufig gestellte Fragen",
         "ai_workswith": "Funktioniert mit", "ai_foryou": "Ist das etwas für dich?",
@@ -167,6 +168,7 @@ UI = {
 # Korte paginanamen voor de Google Analytics-rapporten (de taalcode komt erachter).
 PAGE_NAMES = {
     "nl": {"index.html": "Home", "websites.html": "Websites", "nieuwe-website.html": "Nieuwe website",
+           "website-laten-maken-westland.html": "Website laten maken Westland",
            "redesign.html": "Redesign", "hosting.html": "Hosting", "ai-oplossingen.html": "AI-oplossingen",
            "cases.html": "Cases", "blog.html": "Blog", "over-ons.html": "Over ons", "contact.html": "Contact",
            "concept.html": "Gratis websiteconcept", "privacy.html": "Privacyverklaring", "404.html": "404",
@@ -524,6 +526,11 @@ def _first(d, keys):
     return None
 
 
+def _updated(value, date):
+    value = str(value or "")[:10]
+    return value if DATE_RE.match(value) and value > date else date
+
+
 def load_posts():
     posts = []
     for f, slug, d in _load_json("blog"):
@@ -531,9 +538,7 @@ def load_posts():
         date = str(_shared(d, "date", "") or "")[:10]
         if not DATE_RE.match(date):
             raise BuildError(f"{name}: datum '{date}' moet de vorm JJJJ-MM-DD hebben.")
-        updated = str(_shared(d, "updated", "") or "")[:10]
         post = {"slug": slug, "date": date,
-                "updated": updated if DATE_RE.match(updated) and updated > date else date,
                 "image": _shared(d, "image", "") or "",
                 "reading": _shared(d, "reading_time_min", 4) or 4, "lang": {}}
         nl = d.get(DEFAULT_LANG) or {}
@@ -554,6 +559,8 @@ def load_posts():
                 "body": field(*BLOG_BODY),
                 "cat": field("category", "categorie") or _shared(d, "category", "") or "",
                 "image_alt": field("image_alt", "afbeelding_alt") or title,
+                # per taal: alleen een taal die echt herschreven is, krijgt "Bijgewerkt"
+                "updated": _updated(own.get("updated") or d.get("updated"), date),
             }
         posts.append(post)
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
@@ -697,12 +704,26 @@ PAGE_SHELL = """<!DOCTYPE html>
 """
 
 
+RELATED = 3
+
+
 def related_posts(post, posts):
-    """Tot drie andere artikelen: eerst dezelfde categorie, daarna de nieuwste."""
-    others = [p for p in posts if p["slug"] != post["slug"]]
-    cat = post["lang"][DEFAULT_LANG]["cat"]
-    others.sort(key=lambda p: p["lang"][DEFAULT_LANG]["cat"] != cat)   # stabiel: datumvolgorde blijft
-    return others[:3]
+    """Drie andere artikelen, eerlijk verdeeld: elk artikel krijgt ongeveer evenveel links.
+    Zou je steeds de nieuwste kiezen, dan houden oudere artikelen bijna geen interne links
+    over, en juist zulke pagina's laat Google liggen ('Gevonden, niet geïndexeerd').
+    Bij gelijke stand gaat dezelfde categorie voor, daarna het nieuwste artikel."""
+    count = {p["slug"]: 0 for p in posts}
+    rank = {p["slug"]: i for i, p in enumerate(posts)}
+    for current in posts:
+        cat = current["lang"][DEFAULT_LANG]["cat"]
+        others = [p for p in posts if p["slug"] != current["slug"]]
+        others.sort(key=lambda p: (count[p["slug"]], p["lang"][DEFAULT_LANG]["cat"] != cat, rank[p["slug"]]))
+        chosen = others[:RELATED]
+        for p in chosen:
+            count[p["slug"]] += 1
+        if current["slug"] == post["slug"]:
+            return chosen
+    return []
 
 
 def render_blog_page(post, posts, lang):
@@ -715,9 +736,9 @@ def render_blog_page(post, posts, lang):
         hero_img = img_tag(image, o["image_alt"], cls="article-hero__img", lazy=False, priority=True,
                            sizes="100vw")
     updated = ""
-    if post["updated"] != post["date"]:
-        updated = (f'\n          <span>{u["updated"]} <time datetime="{post["updated"]}">'
-                   f'{fmt_date(post["updated"], lang)}</time></span>')
+    if o["updated"] != post["date"]:
+        updated = (f'\n          <span>{u["updated"]} <time datetime="{o["updated"]}">'
+                   f'{fmt_date(o["updated"], lang)}</time></span>')
     related_html = ""
     related = related_posts(post, posts)
     if related:
@@ -758,7 +779,7 @@ def render_blog_page(post, posts, lang):
                              description=esc(o["summary"]), head_extra=head_extra, data_page="blog", main=main)
 
 
-def render_ai_page(sol, lang):
+def render_ai_page(sol, solutions, lang):
     u, o = UI[lang], sol["lang"][lang]
     cat = u["cat_ai"].get(sol["categorie"], u["ai_default_cat"])
     voordelen = "".join(f'<li><span class="fl-ico">{ICON_CHECK}</span><span><b>{md_inline(v)}</b></span></li>'
@@ -783,6 +804,18 @@ def render_ai_page(sol, lang):
         buy = (f'<a href="{buy_href}" class="btn btn--gold" style="width:100%">{u["ai_buy"]}</a>'
                f'<p class="form-note" style="text-align:center">{u["ai_buy_note"]}</p>')
     head_extra = f'  <meta property="og:image" content="{SITE}{esc(o["banner"])}">\n' if o["banner"] else ""
+    others = [s for s in solutions if s["slug"] != sol["slug"]][:RELATED]
+    related_html = ""
+    if others:
+        cards = "\n".join(ai_card(s, lang) for s in others)
+        related_html = f'''
+
+  <section class="section section--alt">
+    <div class="container container--wide">
+      <div class="sec-head center"><h2>{u["ai_related"]}</h2></div>
+      <div class="grid-3">{cards}</div>
+    </div>
+  </section>'''
     main = f'''  <section class="page-hero" style="text-align:left">
     <div class="container">
       <p class="page-hero__crumb"><a href="{page_url(lang, "index.html")}">{u["home"]}</a> / <a href="{page_url(lang, "ai-oplossingen.html")}">{u["crumb_ai"]}</a> / {cat}</p>
@@ -814,7 +847,7 @@ def render_ai_page(sol, lang):
         </aside>
       </div>
     </div>
-  </section>'''
+  </section>{related_html}'''
     return PAGE_SHELL.format(code=LANGS[lang]["code"],
                              title=page_title(esc(o["title"]), u["ai_title_suffix"], BRAND),
                              description=esc(o["summary"]), head_extra=head_extra, data_page="ai", main=main)
@@ -931,7 +964,7 @@ def schema_blog_posting(post, lang, canon):
         "@type": "BlogPosting", "@id": canon + "#article", "mainEntityOfPage": {"@id": canon},
         "isPartOf": {"@id": canon},
         "headline": o["title"][:110], "description": o["summary"],
-        "datePublished": iso_datetime(post["date"]), "dateModified": iso_datetime(post["updated"]),
+        "datePublished": iso_datetime(post["date"]), "dateModified": iso_datetime(o["updated"]),
         "inLanguage": LANGS[lang]["code"],
         "author": {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": SITE + "/"},
         "publisher": {"@type": "Organization", "@id": ORG_ID, "name": BRAND,
@@ -962,10 +995,20 @@ def price_number(prijs):
 
 
 def schema_product(sol, lang, canon):
+    """Product zodra je de oplossing op de pagina zelf kunt kopen (stripe_link ingevuld).
+    Google: 'Only pages where a shopper can purchase a product are eligible'. Zonder
+    betaallink is het een dienst met een prijs: dezelfde gegevens, maar als Service."""
     price = None if sol["binnenkort"] else price_number(sol["prijs"])
     if not price:
         return None
     o = sol["lang"][lang]
+    if not sol["stripe_link"]:
+        service = schema_service(o["title"], o["summary"], canon)
+        service["serviceType"] = plain(UI[lang]["cat_ai"].get(sol["categorie"], UI[lang]["ai_default_cat"]))
+        if o["banner"]:
+            service["image"] = SITE + o["banner"]
+        service["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "EUR", "url": canon}
+        return service
     return {
         "@type": "Product", "name": o["title"], "description": o["summary"],
         "image": [SITE + (o["banner"] or DEFAULT_OG_IMAGE)],
@@ -1121,7 +1164,7 @@ def build_head(head, page, body):
         if kind == "blog":
             post = page["post"]
             lines += [f'<meta property="article:published_time" content="{iso_datetime(post["date"])}">',
-                      f'<meta property="article:modified_time" content="{iso_datetime(post["updated"])}">']
+                      f'<meta property="article:modified_time" content="{iso_datetime(post["lang"][lang]["updated"])}">']
             if post["lang"][lang]["cat"]:
                 lines.append(f'<meta property="article:section" content="{esc(post["lang"][lang]["cat"])}">')
         lines += ['<meta name="twitter:card" content="summary_large_image">',
@@ -1253,6 +1296,40 @@ def finalize(text, page, site):
 # ---------------------------------------------------------------------------
 # Sitemap
 # ---------------------------------------------------------------------------
+LASTMOD_FILE = ROOT / "content" / "lastmod.json"
+
+
+def content_fingerprint(text):
+    """Vingerafdruk van wat er inhoudelijk op een pagina staat: titel, omschrijving en <main>.
+    Menu, footer, het 'Lees ook'-blok en versienummers van bestanden tellen niet mee."""
+    main = text[text.find("<main"):text.find("</main>")]
+    main = re.sub(r'<section class="section section--alt">\s*<div class="container container--wide">\s*'
+                  r'<div class="sec-head center"><h2>[^<]*</h2></div>\s*<div class="grid-3">.*?</section>', "", main, flags=re.S)
+    head = "".join(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>', text, re.S))
+    words = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", main)))
+    links = " ".join(re.findall(r'(?:href|src)="([^"?]+)', main))
+    return hashlib.sha1((head + words + links).encode("utf-8")).hexdigest()[:16]
+
+
+def update_lastmod(pages, outputs):
+    """{url: {"hash", "date"}}: de datum verandert alleen als de inhoud verandert. Google gebruikt
+    lastmod alleen als die aantoonbaar klopt, dus nooit zomaar de datum van vandaag."""
+    try:
+        old = json.loads(read(LASTMOD_FILE))
+    except (OSError, ValueError):
+        old = {}
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    new = {}
+    for page in pages:
+        if page["kind"] == "404" or page["noindex"]:
+            continue
+        fp = content_fingerprint(outputs[page["path"]])
+        known = old.get(page["url"], {})
+        page["lastmod"] = known["date"] if known.get("hash") == fp else today
+        new[page["url"]] = {"hash": fp, "date": page["lastmod"]}
+    return json.dumps(new, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
+
+
 def build_sitemap(pages):
     """Alleen indexeerbare, canonieke URL's, met de taalvarianten erbij."""
     rows = []
@@ -1266,7 +1343,7 @@ def build_sitemap(pages):
                             for lg in ACTIVE if lg in alternates)
             if DEFAULT_LANG in alternates:
                 links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{alternates[DEFAULT_LANG]}"/>'
-        lastmod = f'<lastmod>{page["post"]["updated"]}</lastmod>' if page["kind"] == "blog" else ""
+        lastmod = f'<lastmod>{page["lastmod"]}</lastmod>'
         rows.append(f'  <url><loc>{SITE}{page["url"]}</loc>{lastmod}{links}</url>')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1294,7 +1371,7 @@ def collect_pages(site):
                 add(lang, rel, kind, read(lang_dir(lang) / rel))
     for sol in site["solutions"]:
         for lang in ACTIVE:
-            add(lang, f"ai-oplossingen/{sol['slug']}.html", "ai", render_ai_page(sol, lang), solution=sol)
+            add(lang, f"ai-oplossingen/{sol['slug']}.html", "ai", render_ai_page(sol, site["solutions"], lang), solution=sol)
     for post in site["posts"]:
         for lang in ACTIVE:
             add(lang, f"blog/{post['slug']}.html", "blog", render_blog_page(post, site["posts"], lang), post=post)
@@ -1311,6 +1388,7 @@ def build():
     site = {"posts": load_posts(), "solutions": load_solutions(), "cases": load_cases()}
     pages = collect_pages(site)
     outputs = {page["path"]: finalize(page["source"], page, site) for page in pages}
+    outputs[LASTMOD_FILE] = update_lastmod(pages, outputs)
     outputs[ROOT / "sitemap.xml"] = build_sitemap(pages)
 
     # Detailpagina's waarvan de bron (JSON) is verwijderd, moeten ook van de site af.
