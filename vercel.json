@@ -3,7 +3,13 @@
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/eng/index.html", "destination": "/eng/", "permanent": true },
     { "source": "/de/index.html", "destination": "/de/", "permanent": true },
+    { "source": "/eng", "destination": "/eng/", "permanent": true },
+    { "source": "/de", "destination": "/de/", "permanent": true },
+    { "source": "/de/de/", "destination": "/de/", "permanent": true },
+    { "source": "/de/de/index.html", "destination": "/de/", "permanent": true },
     { "source": "/de/de/:path*", "destination": "/de/:path*", "permanent": true },
+    { "source": "/eng/eng/", "destination": "/eng/", "permanent": true },
+    { "source": "/eng/eng/index.html", "destination": "/eng/", "permanent": true },
     { "source": "/eng/eng/:path*", "destination": "/eng/:path*", "permanent": true }
   ],
   "headers": [
@@ -34,6 +40,12 @@
       "source": "/assets/(images|logo|video|ai-oplossingsbanner|signature)/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
+    },
+    {
+      "source": "/assets/video/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     },
     {

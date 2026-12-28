@@ -113,18 +113,26 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  /* Hero-video pas laden na 'load', zodat hij nooit concurreert met de grootste afbeelding (LCP) */
+  /* Sfeervideo in de hero: puur decoratie. In de HTML staat alleen de afbeelding; de video
+     vervangt die na 'load' en alleen op grote schermen. Zo kost hij mobiel geen data, vertraagt
+     hij niets, en ziet Google geen video die geen eigen videopagina heeft. */
   function initHeroVideo() {
-    var v = $('.hero__bg-video');
-    if (!v) return;
+    var img = $('.hero__bg-video[data-webm]');
+    if (!img || !window.matchMedia) return;
     var conn = navigator.connection;
-    if (reduceMotion || (conn && conn.saveData)) return;   // poster blijft staan
+    if (reduceMotion || (conn && conn.saveData) || !window.matchMedia('(min-width: 900px)').matches) return;
     function start() {
-      var sources = $$('source[data-src]', v);
-      if (sources.length) sources.forEach(function (s) { s.src = s.dataset.src; });
-      else if (v.dataset.src) v.src = v.dataset.src;
-      else return;
-      v.load();
+      var v = document.createElement('video');
+      v.className = img.className;
+      v.muted = v.loop = v.playsInline = true;
+      v.setAttribute('aria-hidden', 'true');
+      v.poster = img.currentSrc || img.src;
+      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (t) {
+        var s = document.createElement('source');
+        s.src = img.getAttribute('data-' + t[0]); s.type = t[1];
+        v.appendChild(s);
+      });
+      img.parentNode.replaceChild(v, img);
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     }

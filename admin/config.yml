@@ -37,6 +37,7 @@ collections:
     fields:
       - { name: slug, label: "Slug (in de URL)", widget: string, i18n: duplicate, hint: "Alleen kleine letters en streepjes, bijv. website-voor-horeca" }
       - { name: date, label: "Datum", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
+      - { name: updated, label: "Bijgewerkt op", widget: datetime, required: false, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", i18n: true, hint: "Alleen invullen als je het artikel inhoudelijk hebt aangepast" }
       - { name: category, label: "Categorie", widget: string, i18n: duplicate, hint: "Bijv. SEO, Branche, Tips" }
       - { name: image, label: "Afbeelding", widget: image, required: false, i18n: duplicate }
       - { name: image_alt, label: "Beschrijving van de afbeelding (alt-tekst)", widget: string, required: false, i18n: true, hint: "Wat staat er op de foto? Bijv. Schilder aan het werk aan een gevel. Leeg = de titel wordt gebruikt." }

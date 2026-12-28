@@ -9,7 +9,7 @@
   <!--AUTO:HEAD-->
   <link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=da8c81803b">
+  <link rel="stylesheet" href="/assets/css/style.css?v=216f5d84e8">
   <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png">
@@ -127,11 +127,8 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero__bg">
-      <video class="hero__bg-video" muted loop playsinline preload="none"
-             poster="/assets/images/hero-poster.jpg" data-video aria-hidden="true">
-        <source data-src="/assets/video/hero.webm" type="video/webm">
-        <source data-src="/assets/video/hero.mp4" type="video/mp4">
-      </video>
+      <img class="hero__bg-video" src="/assets/images/hero-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"
+           data-webm="/assets/video/hero.webm" data-mp4="/assets/video/hero.mp4">
     </div>
     <div class="container">
       <div class="hero__inner">
@@ -218,12 +215,7 @@
       <div class="split split--media-lg">
         <div class="split__media">
           <div class="uitgelicht-media">
-            <img width="1200" height="630" src="/assets/ai-oplossingsbanner/offertes-planningen-facturen/de.jpg" alt="Angebote, Planungen und Rechnungen, automatisch"
-                 onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-            <div class="uitgelicht-media__ph" style="display:none">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L6 20"/></svg>
-              Bild folgt
-            </div>
+            <img width="1200" height="630" src="/assets/ai-oplossingsbanner/offertes-planningen-facturen/de.jpg" alt="Angebote, Planungen und Rechnungen, automatisch">
           </div>
         </div>
         <div>
@@ -316,13 +308,13 @@
   <section class="section section--alt">
     <div class="container container--wide">
       <div class="sec-head center"><span class="eyebrow">Blog</span><h2>Tipps, Einblicke &amp; Inspiration</h2><p class="lead">Praktische Artikel über Websites, SEO und smarte Automatisierung.</p></div>
-      <div class="grid-3" id="home-blog"><!--#BLOG_TEASER#--><a href="/de/blog/debiteurenbeheer-automatiseren.html" class="card blog-card reveal" data-blog-card data-search="debitorenmanagement automatisieren: die stillen umsatzlecks rechnungsstellung und debitorenmanagement bringen kmu die höchste rendite bei ki-automatisierung. tips">
+      <div class="grid-3" id="home-blog"><!--#BLOG_TEASER#--><a href="/de/blog/debiteurenbeheer-automatiseren.html" class="card blog-card reveal" data-blog-card data-search="debitorenmanagement automatisieren: anleitung für kmu debitorenmanagement automatisieren in 5 schritten: vom angebot bis zur mahnung. mit festem mahnablauf, regeln für verzugszinsen und tipps für kmu. tips">
   <div class="blog-card__img"><picture><source type="image/webp" srcset="/assets/images/uploads/debiteurenbeheer-automatiseren-640w.webp 640w, /assets/images/uploads/debiteurenbeheer-automatiseren.webp 1024w" sizes="(max-width: 700px) 100vw, 400px"><img src="/assets/images/uploads/debiteurenbeheer-automatiseren.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"></picture></div>
   <div class="card__body">
     <span class="blog-card__cat">Tips</span>
-    <h3>Debitorenmanagement automatisieren: die stillen Umsatzlecks</h3>
-    <p>Rechnungsstellung und Debitorenmanagement bringen KMU die höchste Rendite bei KI-Automatisierung.</p>
-    <div class="blog-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <time datetime="2026-10-09">9 Oktober 2026</time></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 3 Min.</span></div>
+    <h3>Debitorenmanagement automatisieren: Anleitung für KMU</h3>
+    <p>Debitorenmanagement automatisieren in 5 Schritten: vom Angebot bis zur Mahnung. Mit festem Mahnablauf, Regeln für Verzugszinsen und Tipps für KMU.</p>
+    <div class="blog-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <time datetime="2026-10-09">9 Oktober 2026</time></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 4 Min.</span></div>
   </div>
 </a>
 <a href="/de/blog/website-voor-horeca.html" class="card blog-card reveal" data-blog-card data-search="website für gastronomie: tisch schneller buchen eine veraltete pdf-speisekarte und eine telefonnummer reichen nicht. was eine gastronomie-website wirklich braucht, um gäste zu überzeugen. branche">
@@ -331,7 +323,7 @@
     <span class="blog-card__cat">Branche</span>
     <h3>Website für Gastronomie: Tisch schneller buchen</h3>
     <p>Eine veraltete PDF-Speisekarte und eine Telefonnummer reichen nicht. Was eine Gastronomie-Website wirklich braucht, um Gäste zu überzeugen.</p>
-    <div class="blog-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <time datetime="2026-08-24">24 August 2026</time></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 6 Min.</span></div>
+    <div class="blog-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <time datetime="2026-08-24">24 August 2026</time></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 7 Min.</span></div>
   </div>
 </a>
 <a href="/de/blog/google-analytics.html" class="card blog-card reveal" data-blog-card data-search="google analytics: was besucher wirklich tun erfahren sie, wie google analytics das verhalten ihrer website-besucher sichtbar macht und wie sie diese erkenntnisse für bessere ergebnisse nutzen. google analytics">
@@ -340,7 +332,7 @@
     <span class="blog-card__cat">Google Analytics</span>
     <h3>Google Analytics: Was Besucher wirklich tun</h3>
     <p>Erfahren Sie, wie Google Analytics das Verhalten Ihrer Website-Besucher sichtbar macht und wie Sie diese Erkenntnisse für bessere Ergebnisse nutzen.</p>
-    <div class="blog-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <time datetime="2026-07-31">31 Juli 2026</time></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 4 Min.</span></div>
+    <div class="blog-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <time datetime="2026-07-31">31 Juli 2026</time></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 6 Min.</span></div>
   </div>
 </a><!--#BLOG_TEASER-END#--></div>
       <div class="center" style="margin-top:40px"><a href="/de/blog.html" class="btn btn--outline">Zum Blog</a></div>
@@ -407,6 +399,6 @@
     </div>
   </div>
 </footer><!--#FOOTER-END#-->
-<script src="/js/main.js?v=5abc26c3b2"></script>
+<script src="/js/main.js?v=61b8117fd6"></script>
 </body>
 </html>

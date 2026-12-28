@@ -103,8 +103,17 @@ PageSpeed Insights (heeft een dagquotum).
 - WebSite (sitenaam) alleen op de hoofd-homepage. Organization/ProfessionalService op de homepages.
 - Per pagina een WebPage-node met `inLanguage`, `isPartOf`, `primaryImageOfPage`, `breadcrumb`.
 - BlogPosting: headline, image (ImageObject), datePublished/dateModified met tijdzone, author, publisher.
-- Product (AI-oplossingen): naam, afbeelding, offers met prijs/valuta/beschikbaarheid. Search Console kan
-  aanbevolen velden missen (retourbeleid, verzending): alleen invullen met echte gegevens van de gebruiker.
+- AI-oplossingen: `Service` met prijs zolang er geen `stripe_link` is; `Product` zodra je op de pagina zelf kunt
+  kopen (Google: "Only pages where a shopper can purchase a product are eligible"). Dan zijn retourbeleid en
+  verzending aanbevolen velden: alleen invullen met echte gegevens van de gebruiker.
+- `lastmod` in de sitemap komt uit `content/lastmod.json` en verandert alleen als de inhoud verandert.
+- hreflang is alleen nodig als een pagina in meer talen bestaat (de Westland-pagina is alleen Nederlands).
+
+**Video**: de hero-video is decoratie en staat daarom niet in de HTML (js/main.js plaatst hem op grote schermen);
+`/assets/video/` heeft `X-Robots-Tag: noindex`. Anders meldt Search Console "Video niet verwerkt".
+
+**Meldingen in Search Console die geen fout zijn**: "Pagina met omleiding", "Uitgesloten door tag noindex" en
+"Alternatieve pagina met correcte canonieke tag". Validatie daarvan mislukt altijd, want de situatie is bedoeld.
 
 **Afbeeldingen** (google-images)
 - Belangrijke afbeeldingen als `<img>` (niet als CSS-achtergrond), met beschrijvende alt-tekst,
