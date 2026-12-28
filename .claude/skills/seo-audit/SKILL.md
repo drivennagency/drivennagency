@@ -69,6 +69,9 @@ Let op bij #5: validator.schema.org begrenst het aantal verzoeken (HTTP 429/405)
 probeert opnieuw; een pagina met "??" is niet gecontroleerd. Draai die later los opnieuw
 (`python3 scripts/audit/validate_schema.py <pad>`) in plaats van hem als goedgekeurd te melden.
 
+Draai browsertests op de **live** site na elkaar, niet tegelijk: Vercel ziet vijf tests tegelijk als aanval en geeft dan
+tijdelijk 403. Dat zijn geen fouten van de site. Lokaal mogen ze wel naast elkaar.
+
 Lighthouse-voorbeeld:
 ```bash
 CHROME_PATH=/opt/pw-browsers/chromium "$DEPS/node_modules/.bin/lighthouse" https://www.drivennagency.nl/ \
